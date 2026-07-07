@@ -55,7 +55,7 @@ function Hero() {
 
           <div className="animate-fade-in-up animation-delay-400">
             <p className="text-lg text-gray-300 leading-relaxed max-w-2xl mb-10">
-              I'm a passionate student specializing in crafting intuitive and dynamic digital experiences using modern
+              I&apos;m a passionate student specializing in crafting intuitive and dynamic digital experiences using modern
               technologies. I focus on designing user-friendly interfaces, paying attention to detail, and delivering
               quality solutions that exceed expectations.
             </p>
@@ -75,11 +75,11 @@ function Hero() {
           <div className="scroll-animate-down">
             <h2 className="text-3xl lg:text-4xl font-extralight mb-8 text-white">About Me</h2>
             <p className="text-lg text-gray-300 leading-relaxed max-w-2xl">
-              I'm a Computer Information Systems graduate from Cal State San Marcos, with a 3.8 GPA, Magna Cum Laude. I
+              I&apos;m a Computer Information Systems graduate from Cal State San Marcos, with a 3.8 GPA, Magna Cum Laude. I
               currently work as an AI Training Contractor at Handshake, where I build training datasets, engineer
               prompts, and run structured model evaluations. Outside of that, I build full-stack projects with React,
               Next.js, Python, and FastAPI. I like working across the whole stack, from UI to backend to deployment.
-              I'm always looking for the next thing to build.
+              I&apos;m always looking for the next thing to build.
             </p>
           </div>
         </div>

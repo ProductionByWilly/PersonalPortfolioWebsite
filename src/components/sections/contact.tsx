@@ -60,10 +60,10 @@ function Contact() {
     <section className="text-white py-24">
       <div className="max-w-screen-xl mx-auto px-6 lg:px-8 text-center">
         {/* Title slides down when scrolled into view */}
-        <h2 className="text-4xl lg:text-5xl font-extralight mb-8 text-white scroll-animate-down">Let's Connect</h2>
+        <h2 className="text-4xl lg:text-5xl font-extralight mb-8 text-white scroll-animate-down">Let&apos;s Connect</h2>
 
         <p className="text-xl text-gray-300 mb-16 max-w-2xl mx-auto leading-relaxed scroll-animate-right">
-          I'm always interested in new opportunities and collaborations. Feel free to reach out if you'd like to work
+          I&apos;m always interested in new opportunities and collaborations. Feel free to reach out if you&apos;d like to work
           together or just say hello!
         </p>
 
