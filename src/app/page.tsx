@@ -3,6 +3,7 @@ import Projects from "@/components/sections/projects"
 import Experience from "@/components/sections/experience"
 import Skills from "@/components/sections/skills"
 import Contact from "@/components/sections/contact"
+import Footer from "@/components/footer"
 import ContactBar from "@/components/contact-bar"
 
 const menu = ["Projects", "Experience", "Skills", "Contact"]
@@ -35,8 +36,9 @@ export default function Page() {
         <Projects />
         <Experience />
         <Skills />
+        <Contact />
       </main>
-      <Contact />
+      <Footer />
       <ContactBar />
     </>
   )
