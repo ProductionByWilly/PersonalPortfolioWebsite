@@ -1,115 +1,111 @@
-function Projects() {
-  const projects: {
-    title: string
-    points: string[]
-    tags: string[]
-    link?: string
-    image?: { src: string; alt: string; width: number; height: number; caption: string }
-  }[] = [
-    {
-      title: "Academic Insights Dashboard (capstone)",
-      image: {
-        src: "/images/projects/academic-insights-dashboard.png",
-        alt: "Dashboard showing one student's momentum gauge, gateway course status, progress charts and contact details",
-        width: 1304,
-        height: 754,
-        caption: "One student's progress on a single screen. All data shown is made up.",
-      },
-      points: [
-        "Problem: advisors had to check several systems to see whether a student was falling behind.",
-        "Solution: I coded parts of our team's proof of concept, which imports and validates student records and shows each student's progress on one screen.",
-        "AI workflow: we used Claude for research and Cursor for coding, and the team reviewed and validated all output.",
-        "Key decision: we kept everything in the browser, so it works offline with no server or hosting costs.",
-        "Result: we demoed it to a nontechnical sponsor, built in their feedback, and got the final version approved.",
-      ],
-      tags: ["JavaScript", "IndexedDB", "Claude", "Cursor"],
-    },
-    {
-      title: "CSU Sports Metrics (team project)",
-      points: [
-        "Made 85 of the team's 139 commits on a database-backed desktop application for college sports statistics.",
-        "Built sign-in with hashed passwords and user roles, plus the fan dashboard and the SQL queries behind it.",
-      ],
-      tags: ["Java Swing", "MySQL", "JDBC", "BCrypt", "Cursor"],
-    },
-    {
-      title: "AI Task Manager",
-      points: [
-        "Connected an LLM to a task app so plain-language requests can add, edit, delete, or break down tasks.",
-        "Required fixed JSON replies, then checked categories, priorities, and task matches before applying changes.",
-      ],
-      tags: ["Next.js", "React", "TypeScript", "DeepSeek API", "Cursor"],
-    },
-    {
-      title: "Multiplayer RPG",
-      points: ["Designed a client-server game protocol with 10 message types, covering login, combat, and file transfer."],
-      tags: ["Python", "UDP Sockets", "JSON"],
-    },
-  ]
+import Image from "next/image"
+import { newTab } from "@/lib/links"
 
+const dashboard = "/images/projects/academic-insights-dashboard.png"
+
+const others = [
+  {
+    title: "CSU Sports Metrics",
+    tools: "Team project, 2025. Java Swing, MySQL, JDBC, BCrypt, Claude",
+    summary:
+      "A database-backed desktop app for college sports statistics. I made 85 of the team's 139 commits.",
+    how: [
+      "I built sign-in with hashed passwords and user roles, plus the fan dashboard and the SQL queries behind it.",
+      "I wrote the code by hand and used Claude for pointers. The class didn't allow AI to do the coding.",
+    ],
+  },
+  {
+    title: "AI Task Manager",
+    tools: "Side project, 2025. Next.js, React, TypeScript, DeepSeek API, Cursor",
+    summary: "Ask in plain language to add, edit, delete, or break down tasks.",
+    how: [
+      "I connected the app to an LLM and required fixed JSON replies.",
+      "The app checks categories, priorities, and task matches before it applies a change.",
+      "I used Cursor to build it.",
+    ],
+  },
+  {
+    title: "Multiplayer RPG",
+    tools: "Python, UDP Sockets, JSON",
+    summary:
+      "A client-server game protocol I designed with 10 message types, covering login, combat, and file transfer.",
+  },
+]
+
+export default function Projects() {
   return (
-    <section id="projects" className="text-white py-24">
-      <div className="max-w-screen-xl mx-auto px-6 lg:px-8">
-        {/* Title slides down when scrolled into view */}
-        <h2 className="text-4xl lg:text-5xl font-extralight text-center mb-16 text-white scroll-animate-down">Projects</h2>
-
-        <div className="max-w-3xl mx-auto space-y-8">
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className="bg-white/[0.03] border border-white/10 rounded-2xl p-8 scroll-animate-right transition-colors duration-200 hover:border-white/20"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <h3 className="text-3xl font-semibold mb-4 text-white">{project.title}</h3>
-              {project.image && (
-                <figure className="mb-6">
-                  <a href={project.image.src} target="_blank" rel="noopener noreferrer" className="block">
-                    <img
-                      src={project.image.src}
-                      alt={project.image.alt}
-                      width={project.image.width}
-                      height={project.image.height}
-                      loading="lazy"
-                      className="w-full h-auto rounded-xl bg-white"
-                    />
-                  </a>
-                  <figcaption className="mt-3 text-sm text-gray-400">{project.image.caption}</figcaption>
-                </figure>
-              )}
-              <ul className="text-lg text-gray-300 leading-relaxed mb-6 list-disc pl-5 space-y-2">
-                {project.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap gap-3">
-                {project.tags.map((tag, tagIndex) => (
-                  <span
-                    key={tagIndex}
-                    className="px-4 py-2 text-emerald-400 bg-white/5 rounded-full text-sm border border-white/10 font-medium"
-                  >
-                    {tag}
-                  </span>
-                ))}
+    <section id="projects">
+      <div className="bg-sky py-14 sm:py-22">
+        <div className="mx-auto max-w-[72.5rem] px-5 sm:px-10">
+          <h2 className="text-4xl font-bold leading-tight tracking-[-0.035em] sm:text-5xl">Projects</h2>
+          <article>
+            <figure className="mt-7 sm:mt-9">
+              <a href={dashboard} {...newTab} className="block" aria-label="Open the full dashboard screenshot">
+                <Image
+                  src={dashboard}
+                  alt="Dashboard showing one student's momentum gauge, gateway course status, progress charts and contact details"
+                  width={1304}
+                  height={754}
+                  sizes="(min-width: 1160px) 1080px, (min-width: 640px) 100vw, 520px"
+                  className="h-75 w-full rounded-[10px] border border-line bg-white object-cover object-left-top sm:h-auto"
+                />
+              </a>
+              <figcaption className="mt-3 text-base text-soft">All student data shown is made up.</figcaption>
+            </figure>
+            <div className="mt-7 grid gap-7 md:grid-cols-2 md:gap-14">
+              <div>
+                <h3 className="text-[1.8rem] font-bold leading-[1.15] tracking-[-0.025em] sm:text-4xl">
+                  Academic Insights Dashboard
+                </h3>
+                <p className="mt-4">
+                  Advisors had to check several systems to see whether a student was falling behind. For our capstone, my team
+                  put each student&apos;s progress on one screen, and the sponsor approved the final version.
+                </p>
+                <p className="mt-3 text-base text-soft">Capstone, 2026. JavaScript, IndexedDB, Claude, Cursor</p>
               </div>
+              <div>
+                <h4 className="text-xl font-bold">How we built it</h4>
+                <ul className="mt-3 list-disc space-y-3 pl-5 marker:text-blue">
+                  <li>I coded parts of the proof of concept, which imports and validates student records.</li>
+                  <li>We kept everything in the browser, so it works offline with no server or hosting costs.</li>
+                  <li>We used Claude for research and Cursor for coding, and the team reviewed and validated all output.</li>
+                  <li>We demoed it to a nontechnical sponsor and built in their feedback.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
 
-              {/* Add link: "https://..." to a project above and its button appears */}
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-block bg-white hover:bg-gray-100 text-black px-8 py-3 rounded-xl font-medium transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl"
-                >
-                  View Project
-                </a>
+      <div className="mx-auto max-w-[72.5rem] divide-y divide-line px-5 pt-5 sm:px-10 sm:pt-8">
+        {others.map((project) => (
+          <article key={project.title} className="grid gap-3 py-8 md:grid-cols-[22rem_1fr] md:gap-14">
+            <div>
+              <h3 className="text-2xl font-bold leading-tight tracking-[-0.02em] sm:text-[1.7rem]">{project.title}</h3>
+              <p className="mt-2 text-base text-soft">{project.tools}</p>
+            </div>
+            <div>
+              <p>{project.summary}</p>
+              {project.how && (
+                <details className="mt-1">
+                  <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 font-semibold text-blue hover:text-blue-dark">
+                    How I built it
+                    <span className="sr-only">: {project.title}</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                      <path d="M3 6l5 5 5-5" />
+                    </svg>
+                  </summary>
+                  <ul className="mt-1 list-disc space-y-2 pl-5 marker:text-blue">
+                    {project.how.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ul>
+                </details>
               )}
             </div>
-          ))}
-        </div>
+          </article>
+        ))}
       </div>
     </section>
   )
 }
-
-export default Projects

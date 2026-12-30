@@ -1,15 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const wix = localFont({
+  src: "./fonts/WixMadeforDisplay.woff2",
+  weight: "400 800",
+  variable: "--font-wix",
 });
 
 const title = "William Dorry | AI Evaluation Specialist & Developer";
@@ -37,9 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen bg-gradient-to-b from-black to-[#1a0b2e] overflow-x-hidden`}
-      >
+      <body className={`${wix.variable} bg-white font-sans text-[1.0625rem] leading-relaxed text-ink sm:text-[1.1875rem]`}>
         {children}
       </body>
     </html>
