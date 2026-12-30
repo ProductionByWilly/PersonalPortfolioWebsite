@@ -8,11 +8,18 @@ function Hero() {
       ></div>
 
       {/* Navigation */}
-      <nav className="relative z-10 flex justify-between items-center p-6 lg:p-8">
+      <nav className="relative z-10 flex flex-wrap justify-between items-center gap-y-4 p-6 lg:p-8">
         <div className="text-2xl font-light text-white">WD</div>
+        <div className="order-3 sm:order-none w-full sm:w-auto flex justify-between sm:gap-8 text-sm text-gray-300">
+          {["About", "Skills", "Experience", "Projects", "Contact"].map((label) => (
+            <a key={label} href={`#${label.toLowerCase()}`} className="py-2 hover:text-white transition-colors duration-200">
+              {label}
+            </a>
+          ))}
+        </div>
         <div className="flex space-x-3">
           <a
-            href="https://www.linkedin.com/in/william-dorry-704a63360"
+            href="https://www.linkedin.com/in/william-dorry"
             target="_blank"
             rel="noopener noreferrer"
             className="w-9 h-9 rounded-md bg-white/5 flex items-center justify-center text-gray-300 hover:text-white hover:bg-white/10 transition-colors duration-200"
@@ -46,7 +53,7 @@ function Hero() {
 
           <div className="animate-fade-in-up animation-delay-200">
             <h2 className="text-xl lg:text-2xl text-emerald-400 font-medium mb-2">
-              Full-Stack Developer
+              AI Evaluation Specialist &amp; Developer
             </h2>
             <p className="text-sm lg:text-base text-emerald-400/70 font-light mb-6">
               Magna Cum Laude · GPA 3.8 · Graduated May 2026
@@ -55,15 +62,14 @@ function Hero() {
 
           <div className="animate-fade-in-up animation-delay-400">
             <p className="text-lg text-gray-300 leading-relaxed max-w-2xl mb-10">
-              I&apos;m a passionate student specializing in crafting intuitive and dynamic digital experiences using modern
-              technologies. I focus on designing user-friendly interfaces, paying attention to detail, and delivering
-              quality solutions that exceed expectations.
+              I like turning messy data and manual steps into simple tools. I evaluate AI output professionally and build with
+              JavaScript, SQL, and AI coding tools. I&apos;m based in San Diego and available on-site.
             </p>
           </div>
 
           <div className="animate-fade-in-up animation-delay-600 mb-24">
             <a
-              href="/MiscFiles/William_Dorry_Resume_IT.pdf"
+              href="/MiscFiles/William_Dorry_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block bg-white hover:bg-gray-100 text-black px-8 py-4 rounded-xl font-medium transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
@@ -73,13 +79,12 @@ function Hero() {
           </div>
 
           <div className="scroll-animate-down">
-            <h2 className="text-3xl lg:text-4xl font-extralight mb-8 text-white">About Me</h2>
+            <h2 id="about" className="text-3xl lg:text-4xl font-extralight mb-8 text-white scroll-mt-8">About Me</h2>
             <p className="text-lg text-gray-300 leading-relaxed max-w-2xl">
-              I&apos;m a Computer Information Systems graduate from Cal State San Marcos, with a 3.8 GPA, Magna Cum Laude. I
-              currently work as an AI Training Contractor at Handshake, where I build training datasets, engineer
-              prompts, and run structured model evaluations. Outside of that, I build full-stack projects with React,
-              Next.js, Python, and FastAPI. I like working across the whole stack, from UI to backend to deployment.
-              I&apos;m always looking for the next thing to build.
+              I graduated from Cal State San Marcos with a degree in Computer Information Systems. At Handshake, I&apos;ve
+              completed 8,763 AI training tasks, scoring output and explaining where and why a model failed. Before that,
+              I worked at The Home Depot, where I turned customer needs into accurate flooring estimates and custom
+              orders.
             </p>
           </div>
         </div>
@@ -89,7 +94,7 @@ function Hero() {
           <div className="w-full max-w-lg aspect-[3/2] rounded-3xl overflow-hidden shadow-2xl border border-white/10">
             <img
               src="/images/WebsiteHero.jpg"
-              alt="William Dorry - Computer Information Systems Student"
+              alt="William Dorry outdoors in a cream sweater"
               className="w-full h-full object-cover"
             />
           </div>

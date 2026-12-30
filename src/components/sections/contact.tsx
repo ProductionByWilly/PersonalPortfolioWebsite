@@ -1,19 +1,4 @@
-"use client"
-
-import { useState } from "react"
-
 function Contact() {
-  const [name, setName] = useState("")
-  const [email, setEmail] = useState("")
-  const [message, setMessage] = useState("")
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    const subject = encodeURIComponent(`Portfolio contact from ${name || "website visitor"}`)
-    const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`)
-    window.location.href = `mailto:productionbywilly@gmail.com?subject=${subject}&body=${body}`
-  }
-
   const contactInfo = [
     {
       icon: (
@@ -43,6 +28,7 @@ function Contact() {
       ),
       label: "Email",
       value: "productionbywilly@gmail.com",
+      href: "mailto:productionbywilly@gmail.com",
     },
     {
       icon: (
@@ -51,13 +37,13 @@ function Contact() {
         </svg>
       ),
       label: "LinkedIn",
-      value: "Connect with me",
-      href: "https://www.linkedin.com/in/william-dorry-704a63360",
+      value: "linkedin.com/in/william-dorry",
+      href: "https://www.linkedin.com/in/william-dorry",
     },
   ]
 
   return (
-    <section className="text-white py-24">
+    <section id="contact" className="text-white py-24">
       <div className="max-w-screen-xl mx-auto px-6 lg:px-8 text-center">
         {/* Title slides down when scrolled into view */}
         <h2 className="text-4xl lg:text-5xl font-extralight mb-8 text-white scroll-animate-down">Let&apos;s Connect</h2>
@@ -67,95 +53,36 @@ function Contact() {
           together or just say hello!
         </p>
 
-        <div className="grid md:grid-cols-2 gap-16 text-left max-w-4xl mx-auto">
-          {/* Get in Touch */}
-          <div className="scroll-animate-left">
-            <h3 className="text-lg font-semibold mb-8 text-white">Get in Touch</h3>
-            <div className="space-y-6">
-              {contactInfo.map((item, index) => (
-                <div key={index} className="flex items-center gap-4">
-                  <div className="w-10 h-10 shrink-0 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center">
-                    {item.icon}
-                  </div>
-                  <div>
-                    <div className="text-sm text-gray-400">{item.label}</div>
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-white hover:text-emerald-400 transition-colors duration-200"
-                      >
-                        {item.value} ↗
-                      </a>
-                    ) : (
-                      <div className="text-white">{item.value}</div>
-                    )}
-                  </div>
-                </div>
-              ))}
+        <div className="flex flex-col md:flex-row md:justify-center gap-8 md:gap-12 text-left mb-12 scroll-animate-left">
+          {contactInfo.map((item) => (
+            <div key={item.label} className="flex items-center gap-4">
+              <div className="w-10 h-10 shrink-0 bg-white/5 border border-white/10 rounded-lg flex items-center justify-center">
+                {item.icon}
+              </div>
+              <div className="min-w-0">
+                <div className="text-sm text-gray-400">{item.label}</div>
+                {item.href ? (
+                  <a href={item.href} className="text-white break-words hover:text-emerald-400 transition-colors duration-200">
+                    {item.value}
+                  </a>
+                ) : (
+                  <div className="text-white">{item.value}</div>
+                )}
+              </div>
             </div>
-          </div>
-
-          {/* Send a Message */}
-          <div className="scroll-animate-right">
-            <h3 className="text-lg font-semibold mb-8 text-white">Send a Message</h3>
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <label htmlFor="contact-name" className="block text-sm text-gray-400 mb-2">
-                  Name
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your Name"
-                  required
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:ring-1 focus:ring-white/30 transition-colors duration-200"
-                />
-              </div>
-              <div>
-                <label htmlFor="contact-email" className="block text-sm text-gray-400 mb-2">
-                  Email
-                </label>
-                <input
-                  id="contact-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
-                  required
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:ring-1 focus:ring-white/30 transition-colors duration-200"
-                />
-              </div>
-              <div>
-                <label htmlFor="contact-message" className="block text-sm text-gray-400 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Your message..."
-                  required
-                  rows={5}
-                  className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder:text-gray-500 focus:outline-none focus:ring-1 focus:ring-white/30 transition-colors duration-200 resize-none"
-                />
-              </div>
-              <button
-                type="submit"
-                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200"
-              >
-                Send Message
-              </button>
-            </form>
-          </div>
+          ))}
         </div>
+
+        <a
+          href="mailto:productionbywilly@gmail.com"
+          className="inline-block bg-white hover:bg-gray-100 text-black px-8 py-4 rounded-xl font-medium transition-colors duration-200"
+        >
+          Email Me
+        </a>
 
         {/* Footer */}
         <div className="pt-8 mt-16 border-t border-white/10 scroll-animate-right">
-          <p className="text-gray-400 text-sm">© 2024 William Dorry. All rights reserved.</p>
+          <p className="text-gray-400 text-sm">© 2026 William Dorry. All rights reserved.</p>
         </div>
       </div>
     </section>

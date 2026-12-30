@@ -12,9 +12,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "William Dorry | AI Evaluation Specialist & Developer";
+const description =
+  "Computer Information Systems graduate in San Diego who turns messy data and manual steps into simple tools.";
+
 export const metadata: Metadata = {
-  title: "William Dorry - Portfolio",
-  description: "Personal portfolio of William Dorry, Computer Information Systems student.",
+  metadataBase: new URL("https://williamdorry.com"),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    type: "website",
+    images: [{ url: "/images/link-preview.jpg", width: 1200, height: 630, alt: "William Dorry" }],
+  },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/link-preview.jpg"] },
 };
 
 export default function RootLayout({
