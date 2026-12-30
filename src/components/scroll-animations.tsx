@@ -2,82 +2,48 @@
 
 import { useEffect } from "react"
 
+const SELECTOR = ".scroll-animate-down, .scroll-animate-left, .scroll-animate-right"
+
+/**
+ * Content is visible by default. This only hides sections that start below the
+ * screen, then reveals each one a single time as it scrolls into view.
+ */
 export function ScrollAnimations() {
   useEffect(() => {
-    const observerOptions = {
-      threshold: 0,
-      rootMargin: "0px",
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+    const waiting = Array.from(document.querySelectorAll<HTMLElement>(SELECTOR)).filter(
+      (el) => el.getBoundingClientRect().top > window.innerHeight,
+    )
+
+    const reveal = (el: Element) => {
+      el.classList.remove("is-waiting")
+      observer.unobserve(el)
     }
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        const element = entry.target as HTMLElement
-
-        if (entry.isIntersecting) {
-          // Element is coming into view - trigger animation
-          if (element.classList.contains("scroll-animate-down")) {
-            element.classList.add("animate")
-          }
-          if (element.classList.contains("scroll-animate-left")) {
-            element.classList.add("animate")
-          }
-          if (element.classList.contains("scroll-animate-right")) {
-            element.classList.add("animate")
-          }
-        } else {
-          // Element is going out of view - reset animation
-          if (element.classList.contains("scroll-animate-down")) {
-            element.classList.remove("animate")
-          }
-          if (element.classList.contains("scroll-animate-left")) {
-            element.classList.remove("animate")
-          }
-          if (element.classList.contains("scroll-animate-right")) {
-            element.classList.remove("animate")
-          }
-        }
+        // Also reveal anything already scrolled past, such as after a menu jump
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) reveal(entry.target)
       })
-    }, observerOptions)
+    })
 
-    // Function to check and animate visible elements immediately
-    const checkVisibleElements = () => {
-      const elementsToAnimate = document.querySelectorAll(
-        ".scroll-animate-down, .scroll-animate-left, .scroll-animate-right",
-      )
+    waiting.forEach((el) => {
+      el.classList.add("is-waiting")
+      observer.observe(el)
+    })
 
-      elementsToAnimate.forEach((el) => {
-        const rect = el.getBoundingClientRect()
-        const isVisible = rect.top < window.innerHeight - 100 && rect.bottom > 100
-
-        if (isVisible && !el.classList.contains("animate")) {
-          el.classList.add("animate")
-        } else if (!isVisible && el.classList.contains("animate")) {
-          el.classList.remove("animate")
-        }
-      })
+    // Keyboard users should never land on something hidden
+    const onFocus = (event: FocusEvent) => {
+      const hidden = (event.target as Element).closest(".is-waiting")
+      if (hidden) reveal(hidden)
     }
-
-    // Call immediately for elements already in view
-    checkVisibleElements()
-    // Also check after a short delay (in case of late rendering)
-    setTimeout(checkVisibleElements, 100)
-
-    // Observe all elements with scroll animation classes
-    const elementsToAnimate = document.querySelectorAll(
-      ".scroll-animate-down, .scroll-animate-left, .scroll-animate-right",
-    )
-    elementsToAnimate.forEach((el) => observer.observe(el))
-
-    // Also check on scroll, resize, and load for immediate feedback
-    window.addEventListener("scroll", checkVisibleElements)
-    window.addEventListener("resize", checkVisibleElements)
-    window.addEventListener("load", checkVisibleElements)
+    document.addEventListener("focusin", onFocus)
 
     return () => {
-      elementsToAnimate.forEach((el) => observer.unobserve(el))
-      window.removeEventListener("scroll", checkVisibleElements)
-      window.removeEventListener("resize", checkVisibleElements)
-      window.removeEventListener("load", checkVisibleElements)
+      observer.disconnect()
+      waiting.forEach((el) => el.classList.remove("is-waiting"))
+      document.removeEventListener("focusin", onFocus)
     }
   }, [])
 

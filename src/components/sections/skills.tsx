@@ -39,9 +39,11 @@ function Skills() {
         </div>
 
         {/* Experience title slides down when scrolled into view */}
-        <h2 id="experience" className="text-4xl lg:text-5xl font-extralight text-center mb-16 text-white scroll-mt-8 scroll-animate-down">
-          Experience
-        </h2>
+        <div id="experience" className="scroll-mt-24">
+          <h2 className="text-4xl lg:text-5xl font-extralight text-center mb-16 text-white scroll-animate-down">
+            Experience
+          </h2>
+        </div>
 
         {/* Experience content slides from right */}
         <div className="max-w-4xl mx-auto scroll-animate-right">

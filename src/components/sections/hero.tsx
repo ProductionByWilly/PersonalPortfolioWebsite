@@ -72,20 +72,22 @@ function Hero() {
               href="/MiscFiles/William_Dorry_Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block bg-white hover:bg-gray-100 text-black px-8 py-4 rounded-xl font-medium transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
+              className="inline-block bg-white hover:bg-gray-100 text-black px-8 py-4 rounded-xl font-medium transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl"
             >
               View Resume
             </a>
           </div>
 
-          <div className="scroll-animate-down">
-            <h2 id="about" className="text-3xl lg:text-4xl font-extralight mb-8 text-white scroll-mt-8">About Me</h2>
-            <p className="text-lg text-gray-300 leading-relaxed max-w-2xl">
-              I graduated from Cal State San Marcos with a degree in Computer Information Systems. At Handshake, I&apos;ve
-              completed 8,763 AI training tasks, scoring output and explaining where and why a model failed. Before that,
-              I worked at The Home Depot, where I turned customer needs into accurate flooring estimates and custom
-              orders.
-            </p>
+          <div id="about" className="scroll-mt-12">
+            <div className="scroll-animate-down">
+              <h2 className="text-3xl lg:text-4xl font-extralight mb-8 text-white">About Me</h2>
+              <p className="text-lg text-gray-300 leading-relaxed max-w-2xl">
+                I graduated from Cal State San Marcos with a degree in Computer Information Systems. At Handshake, I&apos;ve
+                completed 8,763 AI training tasks, scoring output and explaining where and why a model failed. Before that,
+                I worked at The Home Depot, where I turned customer needs into accurate flooring estimates and custom
+                orders.
+              </p>
+            </div>
           </div>
         </div>
 

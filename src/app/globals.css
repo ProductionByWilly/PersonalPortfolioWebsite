@@ -118,25 +118,29 @@
   }
 }
 
-/* Scroll Animation Classes */
-.scroll-animate-down {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
-}
-.scroll-animate-left {
-  opacity: 0;
-  transform: translateX(-40px);
-  transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
-}
+/* Scroll animations: visible by default, hidden only while waiting to be revealed */
+.scroll-animate-down,
+.scroll-animate-left,
 .scroll-animate-right {
-  opacity: 0;
-  transform: translateX(40px);
-  transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.2s;
 }
-.animate {
-  opacity: 1 !important;
-  transform: none !important;
+.is-waiting {
+  opacity: 0;
+}
+.scroll-animate-down.is-waiting {
+  transform: translateY(40px);
+}
+.scroll-animate-left.is-waiting {
+  transform: translateX(-40px);
+}
+.scroll-animate-right.is-waiting {
+  transform: translateX(40px);
+}
+
+/* Clear outline for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--color-emerald-400);
+  outline-offset: 4px;
 }
 
 html, body {
@@ -203,5 +207,19 @@ body {
     transition: none;
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Print everything in dark text on white paper */
+@media print {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

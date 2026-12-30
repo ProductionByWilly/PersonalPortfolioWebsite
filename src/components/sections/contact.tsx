@@ -73,12 +73,22 @@ function Contact() {
           ))}
         </div>
 
-        <a
-          href="mailto:productionbywilly@gmail.com"
-          className="inline-block bg-white hover:bg-gray-100 text-black px-8 py-4 rounded-xl font-medium transition-colors duration-200"
-        >
-          Email Me
-        </a>
+        <div className="flex flex-wrap justify-center gap-4">
+          <a
+            href="mailto:productionbywilly@gmail.com"
+            className="inline-block bg-white hover:bg-gray-100 text-black px-8 py-4 rounded-xl font-medium transition-colors duration-200"
+          >
+            Email Me
+          </a>
+          <a
+            href="/MiscFiles/William_Dorry_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block border border-white/40 hover:border-white text-white px-8 py-4 rounded-xl font-medium transition-colors duration-200"
+          >
+            View Resume
+          </a>
+        </div>
 
         {/* Footer */}
         <div className="pt-8 mt-16 border-t border-white/10 scroll-animate-right">
