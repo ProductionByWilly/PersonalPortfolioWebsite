@@ -13,7 +13,7 @@ export default function Contact() {
         <h2 className="text-lg font-semibold sm:text-xl">Email me</h2>
         <a
           href={links.email}
-          className="mt-1 inline-flex min-h-11 items-center text-[clamp(1.4rem,5.2vw,3rem)] font-bold leading-tight tracking-[-0.03em] decoration-2 underline-offset-8 hover:underline"
+          className="mt-1 inline-flex min-h-11 items-center text-[clamp(1.1rem,5.6vw,3rem)] font-bold leading-tight tracking-[-0.03em] decoration-2 underline-offset-8 hover:underline"
         >
           {email}
         </a>
