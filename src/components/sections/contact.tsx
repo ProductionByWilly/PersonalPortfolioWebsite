@@ -1,36 +1,59 @@
 import { email, links, newTab } from "@/lib/links"
 
+const button =
+  "flex min-h-11 items-center justify-center gap-2 rounded-[5px] border px-4 text-base font-semibold transition-colors duration-150"
+
 const others = [
-  ["LinkedIn", links.linkedin],
-  ["GitHub", links.github],
-  ["Resume", links.resume],
+  {
+    label: "LinkedIn",
+    href: links.linkedin,
+    icon: <path d="M4 9.5V20M4 4.5v.01M10 20V9.5M10 14.5c0-3 2-5 5-5s5 2 5 5V20" />,
+  },
+  { label: "GitHub", href: links.github, icon: <path d="M8 6l-6 6 6 6M16 6l6 6-6 6" /> },
+  {
+    label: "Resume",
+    href: links.resume,
+    icon: <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h6" />,
+  },
 ]
 
+/** Styled after the top bar of the Academic Insights Dashboard. */
 export default function Contact() {
   return (
-    <footer id="contact" className="on-dark bg-ink py-14 text-white sm:py-20">
-      <div className="mx-auto max-w-[72.5rem] px-5 sm:px-10">
-        <h2 className="text-lg font-semibold sm:text-xl">Email me</h2>
-        <a
-          href={links.email}
-          className="mt-1 inline-flex min-h-11 items-center text-[clamp(1.1rem,5.6vw,3rem)] font-bold leading-tight tracking-[-0.03em] decoration-2 underline-offset-8 hover:underline"
-        >
-          {email}
-        </a>
-        <ul className="-mx-2 mt-5 flex flex-wrap gap-x-4">
-          {others.map(([label, href]) => (
-            <li key={label}>
-              <a
-                href={href}
-                {...newTab}
-                className="flex min-h-11 items-center px-2 font-semibold underline decoration-white/50 underline-offset-4 hover:decoration-white"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8 text-base text-white/75">San Diego, CA. © 2026 William Dorry</p>
+    <footer id="contact" className="on-dark bg-navy text-white">
+      <div className="mx-auto max-w-[72.5rem] px-5 py-7 sm:px-10 sm:py-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-6">
+          <h2 className="text-[1.375rem] font-bold leading-tight">Contact me</h2>
+          <div className="flex grow flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-between">
+            <a href={links.email} className={`${button} border-blue bg-blue hover:border-white`}>
+              {email}
+            </a>
+            <ul className="grid grid-cols-3 gap-2 sm:flex">
+              {others.map(({ label, href, icon }) => (
+                <li key={label}>
+                  <a href={href} {...newTab} className={`${button} border-white/55 max-sm:px-1 hover:border-white hover:bg-white/10`}>
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                      className="max-[360px]:hidden"
+                    >
+                      {icon}
+                    </svg>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <p className="mt-5 text-base text-white/75">San Diego, CA. © 2026 William Dorry</p>
       </div>
     </footer>
   )
