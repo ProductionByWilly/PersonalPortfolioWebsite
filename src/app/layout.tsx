@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 const title = "William Dorry | AI Evaluation Specialist & Developer";
 const description =
-  "Computer Information Systems graduate in San Diego who turns messy data and manual steps into simple tools.";
+  "Computer Information Systems graduate in San Diego who uses AI to turn messy data and manual steps into simple tools.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://williamdorry.com"),

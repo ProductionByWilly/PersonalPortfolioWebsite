@@ -1,14 +1,28 @@
 function Projects() {
-  const projects: { title: string; points: string[]; tags: string[]; link?: string }[] = [
+  const projects: {
+    title: string
+    points: string[]
+    tags: string[]
+    link?: string
+    image?: { src: string; alt: string; width: number; height: number; caption: string }
+  }[] = [
     {
-      title: "Academic Insights Dashboard",
+      title: "Academic Insights Dashboard (capstone)",
+      image: {
+        src: "/images/projects/academic-insights-dashboard.png",
+        alt: "Dashboard showing one student's momentum gauge, gateway course status, progress charts and contact details",
+        width: 1304,
+        height: 754,
+        caption: "One student's progress on a single screen. All data shown is made up.",
+      },
       points: [
-        "Problem: advisors need to see which students are losing momentum or falling behind in gateway courses.",
-        "Solution: a proof of concept that imports student CSV files, maps and validates the columns, and flags risk in a dashboard that can be filtered and sorted.",
-        "Key decision: everything runs in the browser, so it works offline and needs no server to store student records.",
-        "Verification: GitHub Actions automatically tests the code I built with Claude.",
+        "Problem: advisors had to check several systems to see whether a student was falling behind.",
+        "Solution: I coded parts of our team's proof of concept, which imports and validates student records and shows each student's progress on one screen.",
+        "AI workflow: we used Claude for research and Cursor for coding, and the team reviewed and validated all output.",
+        "Key decision: we kept everything in the browser, so it works offline with no server or hosting costs.",
+        "Result: we demoed it to a nontechnical sponsor, built in their feedback, and got the final version approved.",
       ],
-      tags: ["JavaScript", "IndexedDB", "GitHub Actions", "Claude"],
+      tags: ["JavaScript", "IndexedDB", "Claude", "Cursor"],
     },
     {
       title: "CSU Sports Metrics (team project)",
@@ -47,6 +61,21 @@ function Projects() {
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <h3 className="text-3xl font-semibold mb-4 text-white">{project.title}</h3>
+              {project.image && (
+                <figure className="mb-6">
+                  <a href={project.image.src} target="_blank" rel="noopener noreferrer" className="block">
+                    <img
+                      src={project.image.src}
+                      alt={project.image.alt}
+                      width={project.image.width}
+                      height={project.image.height}
+                      loading="lazy"
+                      className="w-full h-auto rounded-xl bg-white"
+                    />
+                  </a>
+                  <figcaption className="mt-3 text-sm text-gray-400">{project.image.caption}</figcaption>
+                </figure>
+              )}
               <ul className="text-lg text-gray-300 leading-relaxed mb-6 list-disc pl-5 space-y-2">
                 {project.points.map((point) => (
                   <li key={point}>{point}</li>
@@ -70,7 +99,7 @@ function Projects() {
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-8 inline-block bg-white hover:bg-gray-100 text-black px-8 py-3 rounded-xl font-medium transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black"
+                  className="mt-8 inline-block bg-white hover:bg-gray-100 text-black px-8 py-3 rounded-xl font-medium transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl"
                 >
                   View Project
                 </a>

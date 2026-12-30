@@ -62,7 +62,7 @@ function Hero() {
 
           <div className="animate-fade-in-up animation-delay-400">
             <p className="text-lg text-gray-300 leading-relaxed max-w-2xl mb-10">
-              I like turning messy data and manual steps into simple tools. I evaluate AI output professionally and build with
+              I use AI to turn messy data and manual steps into simple tools. I evaluate AI output professionally and build with
               JavaScript, SQL, and AI coding tools. I&apos;m based in San Diego and available on-site.
             </p>
           </div>
